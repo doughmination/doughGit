@@ -20,6 +20,7 @@ globalStyle("body", {
   fontSize: "15px",
   lineHeight: 1.5,
   color: vars.text,
+  cursor: "url('/static/cursors/default-dark.png') 4 1, default",
 });
 
 globalStyle("a", {
@@ -28,6 +29,13 @@ globalStyle("a", {
 });
 
 globalStyle("a:hover", { textDecoration: "underline" });
+
+// Pixel cursors, self-hosted from public/cursors/ (served at /static/cursors/).
+// dough-git is always dark, so the dark cursor art is the plain default.
+// The trailing keyword is the fallback if the image is ever missing.
+globalStyle("a, button", {
+  cursor: "url('/static/cursors/pointer-dark.png') 12 1, pointer",
+});
 
 globalStyle("h1, h2, h3", {
   fontWeight: 600,

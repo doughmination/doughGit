@@ -378,6 +378,51 @@ globalStyle(`${readme} blockquote`, {
   color: vars.textMuted,
 });
 
+// GitHub-style alerts. One accent colour per kind drives the left border,
+// the title text, and the icon fill.
+const alertColor = {
+  note: "#4493f8",
+  tip: "#3fb950",
+  important: "#ab7df8",
+  warning: "#d29922",
+  caution: "#f85149",
+};
+
+globalStyle(`${readme} .md-alert`, {
+  margin: "0.75rem 0",
+  padding: "0.5rem 1rem",
+  borderLeft: `3px solid ${vars.border}`,
+  borderRadius: vars.radius,
+  color: vars.textSoft,
+});
+
+globalStyle(`${readme} .md-alert > :first-child`, { marginTop: 0 });
+
+globalStyle(`${readme} .md-alert > :last-child`, { marginBottom: 0 });
+
+globalStyle(`${readme} .md-alert-title`, {
+  display: "flex",
+  alignItems: "center",
+  gap: "0.4rem",
+  margin: "0 0 0.5rem",
+  fontWeight: 600,
+});
+
+globalStyle(`${readme} .md-alert-icon`, {
+  flexShrink: 0,
+  fill: "currentColor",
+});
+
+for (const [kind, color] of Object.entries(alertColor)) {
+  globalStyle(`${readme} .md-alert-${kind}`, {
+    borderLeftColor: color,
+  });
+
+  globalStyle(`${readme} .md-alert-${kind} .md-alert-title`, {
+    color,
+  });
+}
+
 globalStyle(`${readme} ul, ${readme} ol`, {
   margin: "0.75rem 0",
   paddingLeft: "1.5rem",
@@ -417,5 +462,15 @@ globalStyle(`${readme} th[data-align="right"], ${readme} td[data-align="right"]`
 });
 
 globalStyle(`${readme} del`, { color: vars.textDim });
+
+// Inline pixel icons (see src/icons.ts). crispEdges keeps the pixel grid
+// sharp at any size; currentColor lets a parent's colour token drive the fill.
+globalStyle(".icon", {
+  display: "inline-block",
+  verticalAlign: "middle",
+  flexShrink: 0,
+  fill: "currentColor",
+  shapeRendering: "crispEdges",
+});
 
 export type Classes = typeof classes;
