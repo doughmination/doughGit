@@ -23,13 +23,13 @@ export OIDC_CLIENT_ID=dough-git
 export MINIGIT_REPOS_ROOT=/srv/clove/dough-git/data/repos
 export MINIGIT_DB_PATH=/srv/clove/dough-git/data/dough-git.db
 
-# Run as clove rather than root. chpst doesn't change HOME, so set it for Deno's cache and git
-export HOME=/home/clove
+# Run as sandrone rather than root. chpst doesn't change HOME, so set it for Deno's cache and git
+export HOME=/home/sandrone
 
 # Secrets (OIDC_CLIENT_SECRET, SESSION_SECRET) live in /srv/clove/dough-git/.env,
 # which Deno skips if it's missing. Reads stay in this folder, writes in data/,
 # and git is the only program it may start
-exec chpst -u clove /usr/bin/deno run \
+exec chpst -u sandrone /usr/bin/deno run \
 	--allow-net \
 	--allow-env \
 	--allow-read=. \
