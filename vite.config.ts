@@ -2,35 +2,24 @@
  * LICENCED DASL-1.0 (c) Clove Twilight
  */
 
-import adapter from "@deno/svelte-adapter";
+import adapter from "@sveltejs/adapter-bun";
 import { sveltekit } from "@sveltejs/kit/vite";
-import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import Icons from "unplugin-icons/vite";
 
 export default defineConfig({
-  resolve: {
-    // Kit 3 only reads `#lib` from package.json imports, and this project has none
-    alias: [
-      {
-        find: /^#lib$/,
-        replacement: fileURLToPath(new URL("./src/lib/index.ts", import.meta.url)),
-      },
-      {
-        find: /^#lib\//,
-        replacement: fileURLToPath(new URL("./src/lib/", import.meta.url)),
-      },
-    ],
-  },
   plugins: [
     sveltekit({
       compilerOptions: {
         // Runes everywhere except libraries
         runes: ({ filename }) => (filename.split(/[/\\]/).includes("node_modules") ? undefined : true),
       },
-      adapter: adapter(),
-      // Inspector breaks under Deno's symlinked node_modules (its CSS fails to load)
-      inspector: false,
+      adapter: adapter({
+        serverOptions: {
+          hostname: "127.0.0.1",
+          port: 3102,
+        },
+      }),
       csp: {
         mode: "auto",
         directives: {

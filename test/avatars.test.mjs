@@ -97,4 +97,4 @@ await removeRepoImage(ref);
 check("removing clears the repo image", await repoImageVersion(ref) === null);
 
 rmSync(root, { recursive: true, force: true });
-if (failures) Deno.exit(1);
+if (failures) process.exit(1);

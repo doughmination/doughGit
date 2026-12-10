@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 
-Deno.env.set("MINIGIT_DB_PATH", ":memory:");
+process.env.MINIGIT_DB_PATH = ":memory:";
 
 const { getSettings, setCrawlerOptIn, setPrefs } = await import("../src/lib/server/settings.ts");
 const { GET } = await import("../src/routes/robots.txt/+server.ts");

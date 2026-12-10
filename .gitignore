@@ -7,6 +7,3 @@ data/
 *.db-wal
 build/
 .svelte-kit/
-
-# Deno adapter output
-/.deno-deploy

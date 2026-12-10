@@ -4,7 +4,7 @@
 
 import process from "node:process";
 
-// From .env, which both `deno task dev` and deploy/run hand to Deno
+// Bun loads .env in development. The systemd unit supplies production variables.
 function optional(name: string, fallback: string): string {
   return process.env[name] ?? fallback;
 }

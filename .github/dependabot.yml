@@ -3,8 +3,11 @@
 version: 2
 
 updates:
-  # Actions used by the workflows in .github/workflows. Dependabot has no Deno
-  # ecosystem, so deno.json is updated by hand (`deno outdated --update`)
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
