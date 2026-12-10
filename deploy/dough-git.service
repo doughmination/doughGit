@@ -1,0 +1,41 @@
+# deploy/dough-git.service
+# LICENCED DASL-1.0 (c) Clove Twilight
+
+[Unit]
+Description=Dough Git
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=sandrone
+WorkingDirectory=/srv/clove/dough-git
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3102
+Environment=ORIGIN=https://git.doughmination.gay
+Environment=MINIGIT_BASE_URL=https://git.doughmination.gay
+Environment=OIDC_ISSUER=https://auth.doughmination.gay
+Environment=OIDC_CLIENT_ID=dough-git
+Environment=MINIGIT_REPOS_ROOT=/srv/clove/dough-git/data/repos
+Environment=MINIGIT_DB_PATH=/srv/clove/dough-git/data/dough-git.db
+
+# Git pushes can exceed the adapter's default limit.
+Environment=BODY_SIZE_LIMIT=Infinity
+Environment=CONNECTION_IDLE_TIMEOUT=0
+EnvironmentFile=-/srv/clove/dough-git/.env
+
+ExecStart=/usr/local/bin/bun --no-env-file ./build/index.js
+Restart=on-failure
+RestartSec=3s
+KillMode=mixed
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/clove/dough-git/data
+
+[Install]
+WantedBy=multi-user.target

@@ -20,7 +20,7 @@ const SWEEP_EVERY_MS = 6 * 60 * 60 * 1000;
 export const init: ServerInit = async () => {
   // Also once at boot: a restart resets the interval, and deploys can come more often than 6h
   void sweep();
-  setInterval(() => void sweep(), SWEEP_EVERY_MS);
+  setInterval(() => void sweep(), SWEEP_EVERY_MS).unref();
 
   console.log(`  oidc:       ${oidcEnabled ? "enabled" : "disabled"}`);
   console.log(

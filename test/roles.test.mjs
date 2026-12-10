@@ -47,4 +47,4 @@ check("the log is newest first", log[0].action === "removed mod" && log[1].actio
 check("the log records who and whom", log[1].actor === "clove" && log[1].target === "ari");
 
 rmSync(root, { recursive: true, force: true });
-if (failures) Deno.exit(1);
+if (failures) process.exit(1);
