@@ -24,7 +24,7 @@
   "devDependencies": {
     "@sveltejs/adapter-bun": "^1.0.0",
     "@iconify-json/ic": "1.2.4",
-    "@sveltejs/kit": "3.4.0",
+    "@sveltejs/kit": "3.5.2",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@types/node": "24.19.2",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
