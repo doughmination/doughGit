@@ -21,14 +21,42 @@
     repos,
     showOwner,
     empty,
+    searchable = false,
   }: {
     repos: Repo[];
     showOwner: boolean;
     empty: string;
+    searchable?: boolean;
   } = $props();
+
+  let query = $state("");
+
+  const visibleRepos = $derived.by(() => {
+    const search = query.trim().toLocaleLowerCase();
+
+    if (!search) {
+      return repos;
+    }
+
+    return repos.filter((repo) =>
+      `${repo.name} ${repo.description}`.toLocaleLowerCase().includes(search),
+    );
+  });
 </script>
 
 <div class="table-wrap">
+  {#if searchable}
+    <label class="search-field">
+      <span class="sr-only">Search repositories</span>
+      <input
+        type="search"
+        bind:value={query}
+        placeholder="Search repositories…"
+        autocomplete="off"
+      />
+    </label>
+  {/if}
+
   <table>
     <thead>
       <tr>
@@ -39,7 +67,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each repos as repo (`${repo.owner}/${repo.name}`)}
+      {#each visibleRepos as repo (`${repo.owner}/${repo.name}`)}
         <tr>
           <td class="repo-name">
             <IcForkRight class="icon" width="16" height="16" />
@@ -55,7 +83,9 @@
         </tr>
       {:else}
         <tr>
-          <td colspan="4" class="empty">{empty}</td>
+          <td colspan="4" class="empty">
+            {query.trim() ? "no repositories match your search" : empty}
+          </td>
         </tr>
       {/each}
     </tbody>
@@ -74,5 +104,24 @@
 
   .repo-name a:hover {
     color: var(--accent);
+  }
+
+  .search-field {
+    display: block;
+    max-width: 28rem;
+    padding: 1rem 1rem 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

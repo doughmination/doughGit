@@ -24,5 +24,5 @@
   <OwnerHead owner={data.owner} profile={data.profile} active="repos" />
 
   <h2 class="section-title">Repositories</h2>
-  <RepoTable repos={data.repos} showOwner={false} empty="nothing here yet" />
+  <RepoTable repos={data.repos} showOwner={false} empty="nothing here yet" searchable />
 </div>
