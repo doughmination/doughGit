@@ -9,7 +9,7 @@ After=network-online.target
 [Service]
 Type=exec
 User=sandrone
-WorkingDirectory=/srv/clove/dough-git
+WorkingDirectory=/srv/clove/doughGit
 Environment=NODE_ENV=production
 Environment=HOST=127.0.0.1
 Environment=PORT=3102
@@ -17,13 +17,13 @@ Environment=ORIGIN=https://git.doughmination.gay
 Environment=MINIGIT_BASE_URL=https://git.doughmination.gay
 Environment=OIDC_ISSUER=https://auth.doughmination.gay
 Environment=OIDC_CLIENT_ID=dough-git
-Environment=MINIGIT_REPOS_ROOT=/srv/clove/dough-git/data/repos
-Environment=MINIGIT_DB_PATH=/srv/clove/dough-git/data/dough-git.db
+Environment=MINIGIT_REPOS_ROOT=/srv/clove/doughGit/data/repos
+Environment=MINIGIT_DB_PATH=/srv/clove/doughGit/data/dough-git.db
 
 # Git pushes can exceed the adapter's default limit.
 Environment=BODY_SIZE_LIMIT=Infinity
 Environment=CONNECTION_IDLE_TIMEOUT=0
-EnvironmentFile=-/srv/clove/dough-git/.env
+EnvironmentFile=-/srv/clove/doughGit/.env
 
 ExecStart=/usr/local/bin/bun --no-env-file ./build/index.js
 Restart=on-failure
@@ -35,7 +35,7 @@ StandardError=journal
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ReadWritePaths=/srv/clove/dough-git/data
+ReadWritePaths=/srv/clove/doughGit/data
 
 [Install]
 WantedBy=multi-user.target
