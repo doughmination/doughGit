@@ -23,7 +23,7 @@ export const config = {
     "A minimal self-hosted git mirror.",
   ),
 
-  themeColor: optional("MINIGIT_THEME_COLOR", "#eb459e"),
+  themeColor: optional("MINIGIT_THEME_COLOR", "#bcb1f6"),
 
   // Namespace slug of the site owner, who manages the moderator list
   siteOwner: optional("MINIGIT_SITE_OWNER", "clove"),

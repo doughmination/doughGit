@@ -25,7 +25,7 @@
   // A profile picture when the page has one, otherwise the site icon
   const imageUrl = $derived(image || site.favicon);
 
-  // Theme colour as a number, e.g. "#eb459e" -> 0xeb459e
+  // Theme colour as a number, e.g. "#bcb1f6" -> 0xbcb1f6
   const accentColour = $derived(parseInt(site.themeColor.replace("#", ""), 16));
 
   // Discord component embed: one Container, max 3,000 bytes, Open Graph tags are the fallback
